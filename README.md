@@ -21,9 +21,11 @@ Also: [Completion checklist](#completion-checklist) and [What comes next](#what-
 | [README.md](README.md) | This guide |
 | [RoadMap.png](RoadMap.png) | Course roadmap and project journey image |
 | [AI-USAGE-RULES.md](AI-USAGE-RULES.md) | Template for the personal AI usage rules file |
-| [RUN-LOCAL-DOCKER-NGROK.md](RUN-LOCAL-DOCKER-NGROK.md) | Manual, step-by-step: run locally and expose with ngrok |
-| [NGROK-IMPLEMENTATION.md](NGROK-IMPLEMENTATION.md) | Automated flow with `Start-BmiApp.ps1` |
-| [Start-BmiApp.ps1](Start-BmiApp.ps1) | PowerShell script that validates, starts and verifies the app |
+| [RUN-LOCAL-DOCKER-NGROK.md](RUN-LOCAL-DOCKER-NGROK.md) | Manual, step-by-step: run locally and expose with ngrok (Windows) |
+| [RUN-LOCAL-DOCKER-NGROK-LINUX.md](RUN-LOCAL-DOCKER-NGROK-LINUX.md) | Automated + manual guide for Linux (`start-bmi-app.sh` + Docker + ngrok) |
+| [NGROK-IMPLEMENTATION.md](NGROK-IMPLEMENTATION.md) | Automated flow with `Start-BmiApp.ps1` / `start-bmi-app.sh` |
+| [Start-BmiApp.ps1](Start-BmiApp.ps1) | Windows PowerShell script that validates, starts and verifies the app |
+| [start-bmi-app.sh](start-bmi-app.sh) | Linux Bash script that validates, starts, verifies and exposes the app |
 | `app/` | The BMI Health Tracker (frontend, backend, database migration) |
 
 ---
@@ -635,7 +637,19 @@ Both need Docker Desktop, Node.js and (for the public URL) ngrok with a free acc
 
 **Manual path:** follow [RUN-LOCAL-DOCKER-NGROK.md](RUN-LOCAL-DOCKER-NGROK.md). Part 1 starts the database, creates the backend settings file, starts the backend and frontend, and tests them. Part 2 registers the ngrok authtoken and runs `ngrok http 5173`.
 
-**Automated path** (from the project folder):
+**Automated path — Linux** (from the project folder):
+
+```bash
+./start-bmi-app.sh --expose
+```
+
+Stop everything on Linux:
+
+```bash
+./start-bmi-app.sh --stop --stop-database
+```
+
+**Automated path — Windows PowerShell** (from the project folder):
 
 ```powershell
 .\Start-BmiApp.ps1 -Password (Read-Host -AsSecureString 'DB password') -Expose

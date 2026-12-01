@@ -1,10 +1,12 @@
 # ngrok Implementation (Automated)
 
-Run the BMI Health Tracker locally and publish it on a public HTTPS URL with one script. Windows PowerShell 7.
+Run the BMI Health Tracker locally and publish it on a public HTTPS URL with one script:
+- **Linux (Bash):** [`start-bmi-app.sh`](start-bmi-app.sh) — full Linux guide in [RUN-LOCAL-DOCKER-NGROK-LINUX.md](RUN-LOCAL-DOCKER-NGROK-LINUX.md).
+- **Windows (PowerShell 7):** [`Start-BmiApp.ps1`](Start-BmiApp.ps1) — documented below.
 
-The script [Start-BmiApp.ps1](Start-BmiApp.ps1) validates the machine, starts PostgreSQL in Docker, starts the backend and frontend, checks the whole stack, and (with `-Expose`) starts the ngrok tunnel.
+Both scripts validate the machine, start PostgreSQL in Docker, start the backend and frontend, verify the whole stack, and (with `--expose` / `-Expose`) start the ngrok tunnel.
 
-> Prefer typing every command yourself? Use the manual guide: [RUN-LOCAL-DOCKER-NGROK.md](RUN-LOCAL-DOCKER-NGROK.md).
+> Prefer typing every command yourself? Use [RUN-LOCAL-DOCKER-NGROK-LINUX.md](RUN-LOCAL-DOCKER-NGROK-LINUX.md) (Linux) or [RUN-LOCAL-DOCKER-NGROK.md](RUN-LOCAL-DOCKER-NGROK.md) (Windows).
 
 ```mermaid
 flowchart LR
